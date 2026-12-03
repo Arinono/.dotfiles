@@ -72,6 +72,7 @@ in rec {
     vhs
     wasm-pack
     websocat
+    inputs.nixpkgs-zig.legacyPackages.${pkgs.stdenv.hostPlatform.system}.zig
   ];
 
   shared = with pkgs; [
