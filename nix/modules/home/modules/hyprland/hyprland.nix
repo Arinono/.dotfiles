@@ -217,7 +217,7 @@ in {
 
       hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
       hl.bind(mainMod .. " + W", hl.dsp.window.close())
-      hl.bind(mainMod .. " + M", hl.dsp.exit())
+      hl.bind(shiftMod .. " + CTRL + P", hl.dsp.exit())
       hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
       hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
       hl.bind(shiftMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
