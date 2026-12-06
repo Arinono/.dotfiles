@@ -7,6 +7,7 @@
   proton-vpn-darwin = pkgs.callPackage ../darwin/modules/proton-vpn.nix {};
 in rec {
   base = with pkgs; [
+    age
     alejandra
     bc
     btop
