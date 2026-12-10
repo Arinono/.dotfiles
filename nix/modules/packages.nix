@@ -4,10 +4,16 @@
   params,
   ...
 }: let
+  agePkgs = import inputs.nixpkgs-age {
+    system = pkgs.stdenv.hostPlatform.system;
+  };
+
   proton-vpn-darwin = pkgs.callPackage ../darwin/modules/proton-vpn.nix {};
 in rec {
   base = with pkgs; [
-    age
+    agePkgs.age
+    agePkgs.passage
+
     alejandra
     bc
     btop
@@ -96,6 +102,7 @@ in rec {
       tailscale
       terminal-notifier
       inputs.zen-browser.packages."${params.system}".default
+      agePkgs.age-plugin-se
     ]
     ++ shared;
 
@@ -111,6 +118,8 @@ in rec {
       proton-pass
       proton-vpn
       picard
+
+      age-plugin-tpm
     ]
     ++ shared;
 }
