@@ -13,6 +13,7 @@
 
   # Envs
   default = import ./env {inherit editor pkgs isDarwin home;};
+  age = import ./env/age.nix {};
   ngrok = import ./env/ngrok.nix {};
   cargo = import ./env/cargo.nix {inherit pkgs home;};
   android_studio = import ./env/android_studio.nix {inherit home;};
@@ -125,6 +126,7 @@ in {
         // direnv.variables
         // go.variables
         // tmux.variables
+        // age.variables
         // secrets.wtg.variables;
 
       shellGlobalAliases = {

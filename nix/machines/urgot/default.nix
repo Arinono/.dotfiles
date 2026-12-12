@@ -1,5 +1,5 @@
 # Edit this configuration file to define what should be installed on your system.  Help is available in the configuration.nix(5) man page and in the NixOS manual (accessible by running
-# ‘nixos-help’).
+# ‘nixos-help’).urgot
 {
   pkgs,
   inputs,
@@ -130,10 +130,14 @@
     user = "arinono";
   };
 
+  security.tpm2.enable = true;
+  security.tpm2.pkcs11.enable = true;
+  security.tpm2.tctiEnvironment.enable = true;
+
   users.users.arinono = {
     isNormalUser = true;
     description = "arinono";
-    extraGroups = ["networkmanager" "wheel" "plugdev"];
+    extraGroups = ["networkmanager" "wheel" "plugdev" "tss"];
     packages = with pkgs; [
       #  thunderbird
     ];
