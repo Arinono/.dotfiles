@@ -93,7 +93,6 @@
     enable = true;
     alsa.enable = true;
     pulse.enable = true;
-    jack.enable = true;
     wireplumber.extraConfig.bluetoothEnhancements = {
       "monitor.bluez.properties" = {
         "bluez5.enable-sbc-xq" = true;

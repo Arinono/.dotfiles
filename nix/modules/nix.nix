@@ -8,7 +8,7 @@
     package = pkgs.nix;
 
     settings = {
-      experimental-features = "nix-command flakes";
+      experimental-features = ["nix-command flakes"];
       trusted-users = ["arinono" "@admin"];
       max-jobs = "auto";
 

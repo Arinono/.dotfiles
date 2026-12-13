@@ -23,23 +23,25 @@
 
   programs.rofi = with pkgs; {
     enable = true;
-    modes = [
-      "drun"
-      "calc"
-    ];
-    terminal = "${ghostty}/bin/ghostty";
+    settings = {
+      modes = [
+        "drun"
+        "calc"
+      ];
+      terminal = "${ghostty}/bin/ghostty";
+      extraConfig = {
+        show-icons = true;
+        drun-display-format = "{icon} {name}";
+        disable-history = false;
+        display-drun = "";
+        display-run = "";
+        display-window = "";
+        display-calc = "";
+      };
+    };
     theme = ../../rofi/tokyonight_big1.rasi;
     plugins = [
       rofi-calc
     ];
-    extraConfig = {
-      show-icons = true;
-      drun-display-format = "{icon} {name}";
-      disable-history = false;
-      display-drun = "";
-      display-run = "";
-      display-window = "";
-      display-calc = "";
-    };
   };
 }

@@ -61,7 +61,6 @@ in rec {
     gopls
     hexedit
     hexyl
-    minio-client
     mise
     ngrok
     nodejs
@@ -118,8 +117,6 @@ in rec {
       proton-pass
       proton-vpn
       picard
-
-      age-plugin-tpm
     ]
     ++ shared;
 }
