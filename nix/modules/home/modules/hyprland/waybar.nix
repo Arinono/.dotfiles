@@ -20,6 +20,7 @@ in {
       {
         "layer": "top",
         "position": "top",
+        "spacing": 0,
         "reload-style-on-change": true,
         "modules-left": [
           "hyprland/workspaces"
@@ -152,12 +153,9 @@ in {
     target = "./waybar/style.css";
     text = ''
       * {
-          font-family: JetbrainsMono Nerd Font;
-          font-size: 16;
+          font-family: "MesloLGS Nerd Font", "Noto Color Emoji", monospace;
+          font-size: 16px;
           min-height: 0;
-          padding-right: 2px;
-          padding-left: 2px;
-          padding-bottom: 0px;
         }
 
         #waybar {
@@ -167,17 +165,23 @@ in {
           border-radius: 7px;
         }
 
+        .modules-right {
+          background-color: #101010;
+          border-radius: 7px;
+          margin: 5px 1rem 5px 0;
+        }
+
         #workspaces {
-          border-radius: 5px;
-          margin: 5px;
+          border-radius: 7px;
+          margin: 5px 0 5px 1rem;
           background: #101010;
-          margin-left: 1rem;
         }
 
         #workspaces button {
           color: #babbf1;
           border-radius: 5px;
-          padding: 0.4rem;
+          margin: 0;
+          padding: 0.35rem .75rem .35rem .35rem;
         }
 
         #workspaces button.active {
@@ -190,8 +194,15 @@ in {
           border-radius: 5px;
         }
 
+        #clock {
+          background-color: #101010;
+          border-radius: 7px;
+          color: #8caaee;
+          margin: 5px 0;
+          padding: 0.5rem 1rem;
+        }
+
         #backlight,
-        #clock,
         #battery,
         #pulseaudio,
         #network,
@@ -205,26 +216,15 @@ in {
         #custom-sleep,
         #custom-term,
         #custom-power {
-          background-color: #101010;
-          padding: 0.5rem 1rem;
-          margin: 5px 0;
+          background-color: transparent;
+          padding: 0.5rem 0.75rem;
+          margin: 0;
         }
 
-        #clock,
-        #workspaces {
-          border-radius: 7px;
-        }
-
-        #pulseaudio {
-          border-radius: 7px 0 0 7px;
-        }
-
-        #custom-sleep {
-          border-radius: 0 7px 7px 0;
-        }
-
-        #clock {
-          color: #8caaee;
+        #idle_inhibitor {
+          font-size: 16px;
+          min-width: 16px;
+          padding: 0.25rem 0.75rem;
         }
 
         #battery {

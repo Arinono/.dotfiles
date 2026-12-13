@@ -29,15 +29,13 @@
         "calc"
       ];
       terminal = "${ghostty}/bin/ghostty";
-      extraConfig = {
-        show-icons = true;
-        drun-display-format = "{icon} {name}";
-        disable-history = false;
-        display-drun = "";
-        display-run = "";
-        display-window = "";
-        display-calc = "";
-      };
+      show-icons = true;
+      drun-display-format = "{icon} {name}";
+      disable-history = false;
+      display-drun = "";
+      display-run = "";
+      display-window = "";
+      display-calc = "";
     };
     theme = ../../rofi/tokyonight_big1.rasi;
     plugins = [
