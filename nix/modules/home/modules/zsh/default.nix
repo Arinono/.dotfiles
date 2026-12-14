@@ -13,7 +13,7 @@
 
   # Envs
   default = import ./env {inherit editor pkgs isDarwin home;};
-  age = import ./env/age.nix {};
+  age = import ./env/age.nix {inherit home;};
   ngrok = import ./env/ngrok.nix {};
   cargo = import ./env/cargo.nix {inherit pkgs home;};
   android_studio = import ./env/android_studio.nix {inherit home;};
@@ -85,12 +85,8 @@ in {
         expireDuplicatesFirst = true;
       };
 
-      envExtra = ''
-        export GPG_TTY=$(tty)
-        ${pkgs.lib.optionalString isDarwin ''
-          export PATH="/opt/homebrew/bin:$PATH"
-          export SSH_AUTH_SOCK=${home}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
-        ''}
+      initContent = ''
+        export GPG_TTY="$(tty)"
 
         # Remove stale GPG lock file on shell startup
         if [[ -f ~/.gnupg/public-keys.d/pubring.db.lock ]]; then
@@ -118,16 +114,6 @@ in {
         # alias -s png=open
         # alias -s jpg=open
       '';
-
-      sessionVariables =
-        default.variables
-        // ngrok.variables
-        // cargo.variables
-        // direnv.variables
-        // go.variables
-        // tmux.variables
-        // age.variables
-        // secrets.wtg.variables;
 
       shellGlobalAliases = {
         NE = "2>/dev/null";
@@ -175,8 +161,34 @@ in {
       remind.sh
     ];
   in {
+    # Home Manager's boolean guards can preserve stale values from a parent
+    # shell after a rebuild. Reset them when the session environment changes.
+    # This must run before Home Manager's own .zshenv initialization.
+    file."${config.lib.zsh.dotDirRel}/.zshenv".text = pkgs.lib.mkBefore ''
+      if [[ "''${__HM_ZSH_SESSION_ENVIRONMENT-}" != "${config.home.sessionVariablesPackage}" ]]; then
+        unset __HM_SESS_VARS_SOURCED __HM_ZSH_SESS_VARS_SOURCED
+        export __HM_ZSH_SESSION_ENVIRONMENT="${config.home.sessionVariablesPackage}"
+      fi
+    '';
+
+    sessionVariables =
+      default.variables
+      // ngrok.variables
+      // cargo.variables
+      // direnv.variables
+      // go.variables
+      // tmux.variables
+      // age.variables
+      // secrets.wtg.variables
+      // pkgs.lib.optionalAttrs isDarwin {
+        SSH_AUTH_SOCK = "${home}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh";
+      };
+
     sessionPath =
-      [
+      pkgs.lib.optionals isDarwin [
+        "/opt/homebrew/bin"
+      ]
+      ++ [
         "${home}/.local/bin"
       ]
       ++ cargo.path

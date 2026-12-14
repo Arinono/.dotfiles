@@ -8,7 +8,7 @@
   browser =
     if isDarwin
     then "arc"
-    else "brave";
+    else "zen-beta";
 in {
   aliases = {
     eza = "${pkgs.eza}/bin/eza  -l --git --group-directories-first";
