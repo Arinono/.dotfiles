@@ -30,12 +30,12 @@
   # Scripts
   git_contrib = import ./bin/git_contrib.nix {inherit pkgs;};
   key = import ./bin/key.nix {inherit pkgs;};
+  passage = import ./bin/passage.nix {inherit pkgs inputs;};
   ngrokd = import ./bin/ngrokd.nix {inherit pkgs;};
   remind = import ./bin/remind.nix {inherit pkgs;};
   portscan = import ./bin/portscan.nix {inherit pkgs;};
   dummy_file = import ./bin/dummy_file.nix {inherit pkgs;};
   vmrss = import ./bin/vmrss.nix {inherit pkgs;};
-  ntfy = import ./bin/ntfy.nix {inherit pkgs;};
   convert = import ./bin/convert.nix {inherit pkgs;};
   tmclean = import ./bin/tmclean.nix {inherit pkgs;};
   update_all_crates = import ./bin/update_all_crates.nix {inherit pkgs;};
@@ -201,12 +201,13 @@ in {
       [
         nsh
         key.sh
+        passage.pz
+        passage.muraille
         git_contrib.sh
         ngrokd.sh
         portscan.sh
         dummy_file.sh
         vmrss.sh
-        ntfy.sh
         convert.sh
         tmclean.sh
         update_all_crates.sh
