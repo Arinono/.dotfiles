@@ -49,7 +49,7 @@
       git rev-parse --git-dir &> /dev/null || return
       for ref in refs/{heads,remotes/{origin,upstream}}/{main,trunk,mainline,default,stable,master}; do
         if git show-ref -q --verify "$ref"; then
-          echo "''${ref:t}"
+          echo "''${ref##*/}"
           exit 0
         fi
       done
