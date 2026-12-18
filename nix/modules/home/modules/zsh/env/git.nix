@@ -53,7 +53,7 @@
           exit 0
         fi
       done
-      echo master
+      echo main
       exit 1
     '';
   };
