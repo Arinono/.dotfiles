@@ -30,6 +30,7 @@
   # Scripts
   git_contrib = import ./bin/git_contrib.nix {inherit pkgs;};
   key = import ./bin/key.nix {inherit pkgs;};
+  pz = import ./bin/pz.nix {inherit pkgs inputs;};
   ngrokd = import ./bin/ngrokd.nix {inherit pkgs;};
   remind = import ./bin/remind.nix {inherit pkgs;};
   portscan = import ./bin/portscan.nix {inherit pkgs;};
@@ -201,6 +202,7 @@ in {
       [
         nsh
         key.sh
+        pz.sh
         git_contrib.sh
         ngrokd.sh
         portscan.sh
