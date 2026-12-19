@@ -35,7 +35,6 @@ in {
     # ./modules/gh-dash.nix
     ./modules/tealdeer.nix
     ./modules/tmux.nix
-    # ./modules/herdr.nix
     # ./modules/wezterm.nix
     ./modules/zoxide.nix
     ./modules/ssh-import.nix
