@@ -20,7 +20,7 @@
       wallpaper = [
         {
           monitor = "";
-          path = "~/.dotfiles/Wallpapers/mikuos.jpg";
+          path = "~/.dotfiles/Wallpapers/kr_bridge.jpg";
         }
       ];
     };
