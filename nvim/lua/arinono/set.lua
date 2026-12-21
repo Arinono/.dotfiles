@@ -58,6 +58,6 @@ vim.opt.cursorline = true
 -- mainly for md and obsidian support
 vim.opt.conceallevel = 0
 
-vim.opt.colorcolumn = { 80, 100 }
+vim.opt.colorcolumn = "80,100"
 vim.opt.termguicolors = true
 vim.keymap.set({ "n", "v" }, "<Space>", "<Nop>", { silent = true })
