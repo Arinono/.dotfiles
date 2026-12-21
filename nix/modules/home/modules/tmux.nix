@@ -32,15 +32,6 @@ in {
           set -g @tokyo-night-tmux_time_format 24H
         '';
       }
-      tmuxPlugins.resurrect
-      {
-        plugin = tmuxPlugins.continuum;
-        extraConfig = ''
-          set -g @continuum-restore 'on'
-          set -g @continuum-boot 'on'
-          set -g @continuum-save-interval '10'
-        '';
-      }
     ];
     extraConfig = ''
       set -g pane-base-index 1
