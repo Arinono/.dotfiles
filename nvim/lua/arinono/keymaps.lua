@@ -36,6 +36,9 @@ vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper win
 
 vim.keymap.set("i", "<C-c>", "<esc>")
 vim.keymap.set("n", "<leader>t", ":tabnew<cr>", { desc = "New tab" })
+vim.keymap.set("n", "<leader>nt", ":sp<cr>:resize 10<cr>:terminal<cr>i", { desc = "New terminal split" })
+vim.keymap.set("t", "<esc>", "<C-\\><C-N>", { desc = "Exit terminal mode", noremap = true })
+vim.keymap.set("t", "<leader><esc>", "<C-\\><C-N>:q<cr>", { desc = "Exit terminal", noremap = true })
 vim.keymap.set("n", "Q", "<nop>")
 
 -- Edition
