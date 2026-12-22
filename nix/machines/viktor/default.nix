@@ -113,11 +113,15 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
+  security.tpm2.enable = true;
+  security.tpm2.pkcs11.enable = true;
+  security.tpm2.tctiEnvironment.enable = true;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.arinono = {
     isNormalUser = true;
     description = "arinono";
-    extraGroups = ["networkmanager" "wheel" "plugdev"];
+    extraGroups = ["networkmanager" "wheel" "plugdev" "tss"];
     packages = with pkgs; [
       #  thunderbird
     ];
@@ -141,6 +145,7 @@
     moonlight-qt
     # framework
     fprintd
+    ssh-tpm-agent
 
     # special dev (node native modules)
     python314
