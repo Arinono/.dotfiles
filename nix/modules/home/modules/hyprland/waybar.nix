@@ -105,6 +105,11 @@ in {
               "warning": 30,
               "critical": 15
           },
+          "events": {
+            "on-discharging-warning": "notify-send -u normal 'Low Battery'",
+            "on-discharging-critical": "notify-send -u critical 'Very Low Battery'"
+          },
+          "tooltip-format": "{timeTo}\nPower: {power}W",
           "format": "{capacity}% {icon}",
           "format-full": "{capacity}% {icon}",
           "format-charging": "{capacity}% ",
