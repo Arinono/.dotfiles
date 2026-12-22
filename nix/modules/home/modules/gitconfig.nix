@@ -2,17 +2,19 @@
   pkgs,
   isDarwin,
   params,
+  secrets,
   ...
 }: let
+  home = params.home;
   browser =
     if isDarwin
     then "arc"
     else "brave";
 
-  gpgConfig =
+  signingKey =
     if isDarwin
-    then "format = ssh"
-    else "program = ${pkgs.gnupg}/bin/gpg";
+    then "to-replace-with-secretive-path"
+    else "${home}/.ssh/${secrets.ssh.pq_git_signing.name}.pub";
 in
   with pkgs; {
     home.file = {
@@ -23,9 +25,10 @@ in
         ''
           [user]
             name = ${params.fullname}
-            email = ${params.email}${lib.optionalString (params ? signingKey && params.signingKey != null) "\n  signingkey = ${params.signingKey}"}
+            email = ${params.email}
+            signingKey = ${signingKey}
           [gpg]
-            ${gpgConfig}
+            format = ssh
           [web]
             browser = ${browser}
           [core]
