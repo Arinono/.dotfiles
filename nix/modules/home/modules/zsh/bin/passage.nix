@@ -32,7 +32,7 @@ in {
       pushd "$PREFIX"
       git fetch origin main
       git pull --rebase
-      git push origin --all --force-with-lease
+      git push
       popd
     '';
   };
