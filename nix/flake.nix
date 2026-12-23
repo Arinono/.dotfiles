@@ -144,16 +144,26 @@
       in {
         inherit homeConfigurations;
 
-        packages.aarch64-darwin = {
-          inherit (darwinTools) installBrew setHostname raycastQuicklinks;
-          home-lux = homeConfigurations."arinono@lux".activationPackage;
-          home-files-lux = homeConfigurations."arinono@lux".files;
-        };
-        packages.x86_64-linux = {
-          home = homeConfigurations."arinono@viktor".activationPackage;
-          home-files = homeConfigurations."arinono@viktor".files;
-          home-urgot = homeConfigurations."arinono@urgot".activationPackage;
-          home-files-urgot = homeConfigurations."arinono@urgot".files;
+        packages =
+          nixpkgs.lib.recursiveUpdate
+          (forAllSystems ({pkgs}: {
+            age-plugin-tpm = pkgs.callPackage ./pkgs/age-plugin-tpm {};
+          }))
+          {
+            aarch64-darwin = {
+              inherit (darwinTools) installBrew setHostname raycastQuicklinks;
+              home-lux = homeConfigurations."arinono@lux".activationPackage;
+              home-files-lux = homeConfigurations."arinono@lux".files;
+            };
+            x86_64-linux = {
+              home = homeConfigurations."arinono@viktor".activationPackage;
+              home-files = homeConfigurations."arinono@viktor".files;
+              home-urgot = homeConfigurations."arinono@urgot".activationPackage;
+              home-files-urgot = homeConfigurations."arinono@urgot".files;
+            };
+          };
+        overlays.default = final: prev: {
+          age-plugin-tpm = final.callPackage ./pkgs/age-plugin-tpm {};
         };
         formatter = forAllSystems ({pkgs}: pkgs.alejandra);
       })

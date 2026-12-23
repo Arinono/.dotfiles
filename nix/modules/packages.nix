@@ -7,6 +7,7 @@
   agePkgs = import inputs.nixpkgs-age {
     system = pkgs.stdenv.hostPlatform.system;
   };
+  age-plugin-tpm = pkgs.callPackage ../pkgs/age-plugin-tpm {};
 
   proton-vpn-darwin = pkgs.callPackage ../darwin/modules/proton-vpn.nix {};
 in rec {
@@ -107,6 +108,7 @@ in rec {
 
   linux = with pkgs;
     [
+      age-plugin-tpm
       kitty
       busybox
       discord
